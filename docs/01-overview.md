@@ -215,7 +215,7 @@ Explicit import list باعث می‌شود قابلیت‌های user با نگ
 | `security.nix` | firewall، sudo-rs، AppArmor، USBGuard، fwupd و security sysctl |
 | `desktop.nix` | Niri، SDDM، PipeWire، Bluetooth، portal و Thunar |
 | `keyd.nix` | remap سطح evdev برای Caps tap/hold |
-| `hardware/laptop.nix` | logind lid/power، auto-cpufreq، UPower و SMART |
+| `hardware/laptop.nix` | logind lid/power، سقف ۸۰٪ باتری (`acer-wmi-battery`)، auto-cpufreq، UPower و SMART |
 | `hardware/nvidia.nix` | proprietary driver، modesetting، Prime offload و power management |
 
 `core.nix` در وضعیت فعلی گسترده است و بعداً بر اساس مسئولیت به moduleهای کوچک‌تر تقسیم می‌شود؛ network/security/desktop مرز جدا دارند و نباید دوباره در core ادغام شوند.
