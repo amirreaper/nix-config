@@ -15,6 +15,26 @@
     lsof # List open files, sockets and ports
 
     # ──────────────────────────────────────────────
+    # 🎛️ GPU & Hardware Diagnostics
+    # ──────────────────────────────────────────────
+    # System-level on purpose: this laptop is a hybrid GPU rig (GTX 1650
+    # 4 GiB dGPU + AMD Lucienne UMA iGPU) and every local-AI decision here
+    # is bounded by VRAM, PCIe width and single-channel RAM. These are the
+    # tools that turn "I think it's a memory problem" into a number, so they
+    # must be reachable without entering a devshell first.
+    #
+    # `nvtopPackages.full` rather than plain `nvtop`: the plain attrset only
+    # enables the backend nixpkgs guesses at, while `.full` builds every
+    # supported family (NVIDIA + AMD + Intel + MSM + Ascend). On a hybrid rig
+    # that is the difference between seeing one GPU and seeing both, plus
+    # per-process VRAM, clocks, power draw and temperature in one pane.
+    nvtopPackages.full # Live GPU util/VRAM/temp/power for BOTH GPUs at once
+    inxi # `inxi -Gxxx` GPU+driver+Vulkan; `sudo inxi -mxxx` DIMM/rank/speed
+    vulkan-tools # `vulkaninfo` = device order, memory heaps, int-dot support
+    pciutils # `lspci -v` LnkCap/LnkSta: PCIe gen & width decide spill cost
+    dmidecode # Authoritative DIMM count/speed/rank — needs sudo, no guessing
+
+    # ──────────────────────────────────────────────
     # 🔎 Search, Text & Data Processing
     # ──────────────────────────────────────────────
     ripgrep # Extremely fast grep with regex support

@@ -40,8 +40,8 @@
     # can be a different architecture later without touching this line.
     devSystem = "x86_64-linux";
 
-    # DevShells include CUDA-enabled AI tooling, so their standalone package set
-    # needs the same unfree policy as the NixOS configuration.
+    # DevShell package set uses the same unfree policy as the NixOS
+    # configuration (for NVIDIA and other host tooling).
     pkgs = import inputs.nixpkgs {
       system = devSystem;
       config.allowUnfree = true;

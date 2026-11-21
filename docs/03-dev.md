@@ -243,55 +243,62 @@ dev agent hyperfine --warmup 3 'rg pattern .' 'grep -R pattern .'
 
 ---
 
-# ۲. `dev ai` — inference محلی و GPU
+# ۲. `dev ai` — inference محلی و agent وب/ترمینال
 
-ورود به این environment هیچ service یا model downloadی را شروع نمی‌کند.
+این shell برای دستگاه فعلی با **llama.cpp Vulkan** ساخته شده است. CUDA دیگر dependency یا backend قابل انتخاب در `dev ai` نیست؛ آزمایش‌ها روی GTX 1650 نشان دادند Vulkan انتخاب مناسب‌تر برای prefill و agentهای فعلی است.
 
 ## محتوا
 
-- Ollama CUDA و llama.cpp Vulkan
-- Hugging Face CLI، Git LFS و aria2
-- nvtop، nvitop و vulkaninfo
-- Whisper.cpp، Piper و FFmpeg
-- OTerm و Open WebUI
-- stable-diffusion.cpp Vulkan
-- Qdrant، SQLite، jq و curl
-- helperهای `ai-doctor` و `ai-storage`
+- `llama-cpp-vulkan`، یک backend و یک مجموعه نام binary ساده
+- `opencode`: coding agent با TUI، web UI و session مشترک از طریق `pair`
+- `llama-swap` برای جابه‌جایی چند مدل، `llmfit` برای تخمین حافظه
+- Hugging Face CLI و aria2 برای دانلود resumable
+- `aichat` برای CLI/API sanity checks
+- ابزارهای Vulkan/GPU، PCI, RAM و حرارت
+- helperهای `ai-doctor`, `ai-storage`, `ai-serve`, `ai-bench`
+
+ورود shell هیچ server یا دانلود مدلی را شروع نمی‌کند.
 
 ## شروع کنترل‌شده
 
-```bash
+```fish
 dev ai ai-doctor
-dev ai ai-storage
-dev ai ollama serve
+dev ai ai-storage ~/models
+dev ai ai-serve ~/models/frognano-4b-2609-heretic-q4_k_m.gguf
 ```
 
-در terminal دیگر:
+پیش‌فرض server: `Vulkan1`, `-ngl 99`, Flash Attention، KV=`q8_0/q4_0`, context 49152، یک slot، ubatch 256؛ endpoint محلی `http://127.0.0.1:9931/v1` است. overrideهای موجود: `AI_CTX`, `AI_CTK`, `AI_CTV`, `AI_UB`, `AI_PARALLEL`, `AI_DEVICE`, `AI_ALIAS`, `AI_HOST`, `AI_PORT`.
 
-```bash
-dev ai ollama list
-dev ai curl --fail http://127.0.0.1:11434/api/version
+```fish
+# ظرفیت بیشتر، یک agent
+AI_CTX=72704 ai-serve ~/models/model.gguf
+
+# دو slot هم‌زمان، context کل کوچک‌تر و آزمایشی
+AI_CTX=32768 AI_PARALLEL=2 ai-serve ~/models/model.gguf
+
+# benchmark پیش‌فرض عمق‌دار
+ai-bench ~/models/model.gguf
 ```
 
-llama.cpp با مدل موجود:
+## OpenCode: agent در ترمینال و همان session در مرورگر
 
-```bash
-dev ai llama-bench -m /path/to/model.gguf
-dev ai llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8080
-```
+OpenCode از `dev ai` می‌تواند به llama-server در `/v1` وصل شود. `opencode pair` در نسخهٔ فعلی لینک امن UI وب را برای server همان TUI می‌دهد؛ مرورگر و ترمینال به همان sessionها می‌رسند. `ai-serve` با alias پیش‌فرض `local-model` شناسهٔ ثابتی برای provider می‌دهد؛ نمونهٔ `opencode.json` آماده در [۰۷ AI](07-ai.md) آمده است.
 
-برای GTX 1650 با ۴ GiB VRAM، مدل‌های 1B–4B با quantization Q4 و context محدود نقطه‌ی شروع منطقی‌اند. مدل در docs پیشنهاد می‌شود ولی خودکار دانلود نمی‌شود.
+برای شبکه، به‌طور پیش‌فرض bind روی loopback بماند. OpenCode در نسخهٔ فعلی pair را با session/password کنترل می‌کند؛ فقط لینک pair را به دستگاه مورد اعتماد بده و server را بی‌دلیل روی شبکه expose نکن.
+
+ترجمهٔ فارسی: یک دستور ثابت برای agent می‌تواند intent فارسی را به‌صورت داخلی به انگلیسی normalize کند و پاسخ را فارسی نگه دارد، اما این قابلیت translation engine جدا یا تضمین زبانی نیست. برای فرمان‌هایی که فایل/سیستم را تغییر می‌دهند، ترجمه را پیش‌نمایش/تأیید کن.
 
 ## Box و GPU
 
-```bash
-dev ai box -g -s /path/to/models:/models \
-  llama-bench -m /models/model.gguf
+```fish
+box -g -s ~/models:/models ai-serve /models/frognano-4b-2609-heretic-q4_k_m.gguf
 ```
 
-`-s` مدل را read-only share می‌کند. `box -g` فقط device و driver pathهای لازم را اضافه می‌کند؛ project جاری خودکار mount نمی‌شود.
+`-s` مدل‌ها را در sandbox share می‌کند؛ `box -g` device و مسیر driverهای لازم را اضافه می‌کند. پروژهٔ جاری خودکار mount نمی‌شود، پس برای agentهای کدنویسی یا `opencode` خود sandbox/repo را mount و مجوزهای فایل را آگاهانه تنظیم کن.
 
----
+## یادداشت نسخه
+
+`system.stateVersion = "26.05"` در host فقط baseline نصب اولیه است. نسخهٔ در حال اجرای NixOS را با `nixos-version` بگیر؛ version پکیج llama.cpp تابع `flake.lock` است و پس از `nix flake update` باید با `nix eval`/`llama-server --version` دوباره ثبت شود.
 
 # ۳. `dev python` / `dev data`
 

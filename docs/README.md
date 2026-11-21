@@ -23,11 +23,13 @@
 | بخش | مقدار |
 | :--- | :--- |
 | میزبان | Acer Aspire A715-42G |
-| CPU | AMD Ryzen 5 5500U، Lucienne / Zen 2 |
-| GPU | AMD iGPU + Nvidia GTX 1650 Mobile TU117 |
+| CPU | AMD Ryzen 7 5700U، Lucienne / Zen 2، ۸ هسته / ۱۶ thread، Vega 8 |
+| GPU | AMD Vega 8 UMA + NVIDIA GTX 1650 Mobile TU117 (4 GiB GDDR5, no tensor cores) |
+| RAM | 16 GiB DDR4, single-channel, one DIMM (reported host configuration) |
 | معماری | `x86_64-linux` |
 | Kernel | `linuxPackages_zen` |
 | NVIDIA | proprietary module، `open = false`، Prime offload |
+| NixOS compatibility baseline | `system.stateVersion = "26.05"`؛ این مقدار release در حال اجرا را نشان نمی‌دهد |
 | Desktop | Niri + Noctalia روی Wayland |
 | Login | SDDM روی Wayland |
 | User management | NixOS + Home Manager یکپارچه |

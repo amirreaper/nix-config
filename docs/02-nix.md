@@ -38,7 +38,7 @@ systemctl show nix-daemon --property=ActiveState,Environment
 systemctl list-timers nix-optimise.timer --no-pager
 ```
 
-روی host فعلی، `max-jobs=3` و `cores=4` سقف دوازده thread را بین سه derivation تقسیم می‌کند. Transfer settingها fail-fast تنظیم شده‌اند (`connect-timeout=10` و `stalled-download-timeout=30`) تا cacheای که stall می‌کند — مثل `*.cachix.org` از بعضی شبکه‌ها که handshake را کامل می‌کند ولی صفر بایت برمی‌گرداند — هر دانلود را دقیقه‌ها قفل نکند و سریع به ارور برسد؛ retry خاص شبکه فقط هنگام استفاده‌ی صریح از ابزار موقت اعمال می‌شود. `fallback=false` فقط source build پس از شکست substitute شناخته‌شده را متوقف می‌کند و مانع build عادی در cache miss نیست.
+روی host فعلی (Ryzen 7 5700U با شانزده thread)، `max-jobs=3` و `cores=4` دوازده thread را بین سه derivation تقسیم می‌کند و چهار thread عمداً آزاد می‌ماند. Transfer settingها fail-fast تنظیم شده‌اند (`connect-timeout=10` و `stalled-download-timeout=30`) تا cacheای که stall می‌کند — مثل `*.cachix.org` از بعضی شبکه‌ها که handshake را کامل می‌کند ولی صفر بایت برمی‌گرداند — هر دانلود را دقیقه‌ها قفل نکند و سریع به ارور برسد؛ retry خاص شبکه فقط هنگام استفاده‌ی صریح از ابزار موقت اعمال می‌شود. `fallback=false` فقط source build پس از شکست substitute شناخته‌شده را متوقف می‌کند و مانع build عادی در cache miss نیست.
 
 `auto-optimise-store` خاموش است تا importهای روزمره برای hash/hardlink متوقف نشوند. `nix-optimise.timer` هفته‌ای یک‌بار، روی برق AC و با اولویت CPU/I/O برابر idle اجرا می‌شود.
 
@@ -195,7 +195,7 @@ grep -E '\.drv$' /tmp/preflight.txt | xargs nix derivation show |
   sed -E 's#^(https?://[^/]+)/.*#\1#' | sort | uniq -c
 ```
 
-اگر خطا یا تعداد build غیرعادی دیدید همان‌جا بایستید؛ `flake.lock` اصلی تغییری نکرده است. configuration را در commit جدا درست کنید، preflight را دوباره بزنید و فقط بعد `nix flake update` را در repo اصلی اجرا کنید. `dev ai` تنها shellی است که compile واقعی دارد (ollama با CUDA، qdrant)؛ بعد از update همان لحظه بازش نکنید.
+اگر خطا یا تعداد build غیرعادی دیدید همان‌جا بایستید؛ `flake.lock` اصلی تغییری نکرده است. configuration را در commit جدا درست کنید، preflight را دوباره بزنید و فقط بعد `nix flake update` را در repo اصلی اجرا کنید. `dev ai` از `llama-cpp-vulkan` استفاده می‌کند؛ پس از update، dry-run را بررسی کنید و version نهایی server را با `llama-server --version` ثبت کنید. سیستم را برای یک package خاص CUDA cache تنظیم نکرده‌ایم.
 
 ## چرا `follows` مهم است؟
 

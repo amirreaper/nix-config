@@ -11,7 +11,10 @@
       # serialising on the SQLite journal.
       use-sqlite-wal = true;
 
-      # Ryzen 5 5500U exposes 12 threads. Keep the advertised build capacity
+      # Ryzen 7 5700U exposes 16 threads. 3 x 4 = 12 deliberately leaves four
+      # threads of headroom so a build does not make the laptop unusable;
+      # raise to max-jobs=4 only when building unattended on AC.
+      # Keep the advertised build capacity
       # bounded instead of combining max-jobs=auto with cores=0, which can
       # oversubscribe every parallel builder with all available threads.
       max-jobs = 3;
