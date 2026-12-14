@@ -48,6 +48,10 @@
     };
 
     lib = import ./lib {inherit inputs;};
+
+    # Forced by the `check-devshell-registry` check below so the registry's
+    # asserts run in CI, not only when a devShell is entered.
+    registry = import ./shells/registry.nix;
     shells = import ./shells {
       inherit inputs pkgs;
       system = devSystem;
@@ -76,5 +80,19 @@
     };
 
     formatter.${devSystem} = pkgs.alejandra;
+
+    # `nix flake check` builds these. Importing the registry runs its
+    # assert-based invariants (duplicate/invalid names, unknown group members,
+    # alias collisions, ...); without a checks output those asserts were only
+    # exercised when somebody happened to build a devShell, so a broken
+    # registry could reach main and fail on the next `dev` invocation instead.
+    checks.${devSystem} = {
+      devshell-registry =
+        pkgs.runCommand "check-devshell-registry" {} ''
+          test ${toString (builtins.length registry.shellDirs)} -gt 0
+          test ${toString (builtins.length registry.groups)} -gt 0
+          echo "devShell registry: OK" > "$out"
+        '';
+    };
   };
 }

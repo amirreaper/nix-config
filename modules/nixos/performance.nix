@@ -57,6 +57,17 @@
       automatic = true;
       dates = ["Mon *-*-* 03:45:00"];
     };
+
+    # Garbage collection: without this the store only grows, because `nrs`
+    # adds a new generation on every switch and `nh clean` is manual.
+    # 14 days keeps roughly two weeks of rollback targets — enough for the
+    # "did that rebuild break suspend?" window — while the `nh clean`
+    # task still trims per-profile generations down to 10.
+    gc = {
+      automatic = true;
+      dates = ["Mon *-*-* 04:15:00"];
+      options = "--delete-older-than 14d";
+    };
   };
 
   # Low-latency kernel plus observable, quiet boot behaviour. The bootloader
