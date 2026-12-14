@@ -33,7 +33,7 @@
 | Desktop | Niri + Noctalia روی Wayland |
 | Login | SDDM روی Wayland |
 | User management | NixOS + Home Manager یکپارچه |
-| Shell | Fish، با completion برای Bash/Zsh |
+| Shell | Fish (interactive)؛ completionهای `box` و `dev` برای Bash و Zsh نیز نصب می‌شوند |
 | Editor | Neovim 0.11+ با plugin/LSP/DAP declarative |
 | Container | Podman، شامل دسترسی rootful مورد استفاده |
 | Sandbox | Bubblewrap از طریق `box` |

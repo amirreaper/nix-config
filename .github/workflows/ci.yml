@@ -1,7 +1,7 @@
-# CI — the server-side twin of the local git-host-check hook (modules/home/cli/git.nix).
+# CI — the server-side twin of the local git-pre-push hook (modules/home/cli/git.nix).
 # The local hook enforces on this host; this workflow enforces everywhere.
 # Defense layers:
-#   editor (conform) -> local pre-push hook (git-host-check) -> CI (this file) -> branch protection
+#   editor (conform) -> local pre-push hook (git-pre-push) -> CI (this file) -> branch protection
 #
 # Policy: EVAL-ONLY. We deliberately do NOT build here (a full system build is
 # multi-hour and would blow through the GitHub Actions allowance). What we gate:
@@ -60,7 +60,7 @@ jobs:
       - name: format (alejandra)
         run: nix fmt . -- --check .
 
-      # Mirrors of the local git-host-check lints.
+      # Mirrors of the local git-pre-push lints.
       # The linters come from THIS flake's lock file (packages.*), not from the
       # registry's nixpkgs — otherwise CI would lint the code with a different
       # nixpkgs than the one the code is written against.

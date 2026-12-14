@@ -63,7 +63,7 @@ dev nix
 nix-check
 ```
 
-`nix-check` در این repository چهار بررسی انجام می‌دهد:
+`nix-check` **فقط داخل `dev nix` تعریف شده است** (در `shells/nix/default.nix`) و بیرون از آن shell در PATH نیست. همان برنامه چهار بررسی انجام می‌دهد:
 
 1. parse کردن مستقل تمام فایل‌های `.nix`؛
 2. `statix check`؛
@@ -432,7 +432,7 @@ dev nix
 | `nixpkgs-review` | بررسی PR nixpkgs |
 | `nix-fast-build` | build موازی outputها |
 | `nix-search-tv` | جست‌وجوی تعاملی package |
-| `nix-check` | parser + Statix + Deadnix + Alejandra، بدون Flake evaluation |
+| `nix-check` | parser + Statix + Deadnix + Alejandra، بدون Flake evaluation — فقط داخل `dev nix` |
 | `nix-size` | closure size و بزرگ‌ترین contributorها |
 
 Recipe ساخت package جدید:

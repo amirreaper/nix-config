@@ -15,6 +15,8 @@
 
 # AI completion حذف شد، بعد از این‌که کار کرد
 
+> **وضعیت امروز:** خودِ gateway در این repo پیاده‌سازی نشده است؛ این ADR تصمیم را مستند می‌کند، نه یک سرویس زنده. آنچه واقعاً اجرا می‌شود `llama-server` (از `shells/ai/default.nix`) روی `127.0.0.1:9931/v1` است.
+
 ## مسئله
 
 Completion شبکه‌ای هنگام هر مکث editor درخواست می‌فرستاد. gateway برای یک completion کوچک prompt بزرگی شامل system، few-shot و context provider می‌ساخت.

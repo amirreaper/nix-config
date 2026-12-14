@@ -20,9 +20,9 @@ flake.nix
 ├── lib.mkHost
 │   └── nixosConfigurations.laptop
 │       ├── hosts/laptop
-│       │   ├── hardware.nix
-│       │   ├── bootloader
-│       │   └── modules/nixos/*
+│       │   ├── hardware.nix        # دیسک، swap، CPU microcode
+│       │   ├── default.nix         # bootloader + system.stateVersion
+│       │   └── → modules/nixos/*
 │       ├── users/amir/default.nix
 │       └── home-manager.nixosModules.home-manager
 │           └── users/amir/home.nix

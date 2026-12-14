@@ -26,6 +26,8 @@ Abbreviation قبل از اجرا روی خط فرمان باز می‌شود. �
 | `gs` / `ga` / `gc` | status، add و commit |
 | `gco` / `gcb` / `gsw` | checkout، ساخت branch و switch |
 | `gp` / `gpl` | push و pull با rebase |
+| `nr` | `nh os switch` بدون فلگ صریح (hostname را خود `nh` تشخیص می‌دهد) |
+| `nrf` | `sudo nixos-rebuild switch --flake <flakePath>#<hostname>` — مسیر اضطراری بدون `nh` |
 | `n` | `nvim` |
 | `myip` | آدرس خروجی اینترنت با `curl ip.me` |
 

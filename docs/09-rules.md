@@ -219,6 +219,8 @@ journalctl -u dnscrypt-proxy -b --no-pager
 
 # binary cache و معنی واقعی `fallback`
 
+> `nix-cache-doctor` فقط داخل `dev nix` در PATH است، نه در shell سراسری.
+
 `nix.settings.fallback = false` در `modules/nixos/performance.nix` عمدی است، ولی معنای دقیقش با آنچه معمولاً تصور می‌شود فرق دارد. اندازه‌گیری‌شده روی Nix 2.35:
 
 | وضعیت cache | `fallback = false` | `fallback = true` |

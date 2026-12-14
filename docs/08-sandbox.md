@@ -61,8 +61,30 @@ Standard mode environment والد را برای compatibility نگه می‌د�
 | حالت | `/work` |
 | :--- | :--- |
 | default persistent | `<project>/.box/work` |
-| `--ephemeral` | tmpfs |
-| `--workdir DIR` | فقط DIR صریح |
+| `--ephemeral` / `-e` / `--tmp` | کل Home و work روی tmpfs؛ با exit همه‌چیز از بین می‌رود |
+| `--workdir DIR` / `-w` | فقط DIR صریح به‌جای `.box/work/` به‌عنوان `/work` |
+| `--secure` | environment والد را clear می‌کند و mountهای broad `/run` و `/var` را محدود می‌کند |
+| `--clear-env` | environment را پاک می‌کند ولی Box defaults را نگه می‌دارد |
+| `--dry-run` | فقط plan را چاپ می‌کند، هیچ فایل یا processی نمی‌سازد |
+| `--net MODE` | `host` \| `none` \| `proxy[:PORT]` |
+| `--no-net` / `-n` / `--offline` | کاملاً قطع شبکه (برابر `--net none`) |
+| `--proxy [PORT]` / `-P` | تنظیم SOCKS5 proxy در environment (پیش‌فرض از `lib.proxy`) |
+| `--gpu` / `-g` | دسترسی به GPU و deviceهای CUDA/Vulkan |
+| `--share SRC[:DST]` / `-s` | share فقط‌خواندنی (قابل تکرار) |
+| `--share-rw SRC[:DST]` / `-S` | share خواندنی/نوشتنی (قابل تکرار) |
+| `--env KEY=VALUE` | تنظیم یک متغیر environment (قابل تکرار) |
+| `--env-pass KEY` | عبور صریح یک متغیر از host (قابل تکرار) |
+| `--profile NAME` | بارگذاری optionهای trusted از `~/.config/box/profiles/NAME.conf` |
+| `--profiles` | فهرست profileهای موجود |
+| `--mem SIZE` | سقف RAM با cgroup (مثلاً `--mem 4G`) |
+| `--cpu QUOTA` | سقف CPU با cgroup (مثلاً `--cpu 150%`) |
+| `--clean` | پاک کردن `.box/` این project |
+| `--path` / `--status` | چاپ مسیر محلی Box یا وضعیت storage |
+| `--inspect` | trace دسترسی فایل برای دستور (خلاصه) |
+| `--inspect-all` | trace کامل دسترسی فایل |
+| `--quiet` / `-q` | خروجی کمتر |
+
+> این جدول از `box --help` (پیاده‌سازی در `modules/home/dev/box/box.sh`) استخراج شده است. اگر فلگ اضافه یا حذف شد، هم `box.sh` و هم این جدول باید در یک تغییر به‌روزرسانی شوند.
 
 این command فقط plan را نشان می‌دهد:
 

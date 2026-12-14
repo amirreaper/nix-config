@@ -32,8 +32,10 @@ bash -n modules/home/dev/box/box.sh
 alejandra --check .
 statix check .
 deadnix --fail .
-stylua --check modules/home/dev/nvim/lua
+stylua --check modules/home/dev/nvim/lua   # فقط در پروفایل Neovim نصب است، نه در CI
 ```
+
+**تطبیق با CI:** CI همان پنج بررسی اول را اجرا می‌کند (`alejandra`, `statix`, `deadnix`, `bash -n`, `shellcheck`). `stylua` در CI اجرا نمی‌شود چون در `packages` خروجی flake نیست؛ اگر می‌خواهید به CI اضافه شود، ابتدا `pkgs.stylua` را به `packages.${devSystem}` در `flake.nix` اضافه کنید و سپس در `ci.yml` فراخوانی کنید.
 
 Some commands may be unavailable outside a Nix environment. Use `dev nix` for the Nix-focused tools. Do not treat a static check as proof that a NixOS generation boots or that desktop services start.
 
