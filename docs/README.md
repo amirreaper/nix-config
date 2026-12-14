@@ -152,7 +152,7 @@ Nix مالک همه‌ی stateها نیست و نباید هم باشد. mutable
 ```bash
 nix-shell -p git
 
-git clone https://github.com/amireager/nix-config "$HOME/nix-config"
+git clone https://github.com/amirreaper/nix-config "$HOME/nix-config"
 sudo ln -sfn "$HOME/nix-config" /etc/nixos
 readlink -f /etc/nixos
 cd /etc/nixos

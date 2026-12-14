@@ -81,8 +81,8 @@ in {
 
       settings = {
         user = {
-          name = "amireager";
-          email = "292326621+amireager@users.noreply.github.com";
+          name = "amirreaper";
+          email = "361911615+amirreaper@users.noreply.github.com";
         };
 
         # Core settings

@@ -126,7 +126,7 @@ The user intentionally belongs to the `podman` group because rootful Podman acce
 The installed system expects the stable path `/etc/nixos`. Keep the editable repository elsewhere and point the stable path to it:
 
 ```bash
-git clone https://github.com/amireager/nix-config "$HOME/nix-config"
+git clone https://github.com/amirreaper/nix-config "$HOME/nix-config"
 sudo ln -sfn "$HOME/nix-config" /etc/nixos
 readlink -f /etc/nixos
 ```
